@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Deformable Neural Radiance Fields creates free-viewpoint portraits (nerfies) from casually captured videos.">
+  <meta name="keywords" content="Nerfies, D-NeRF, NeRF">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文物重建与异常检测</title>
+
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flickity/2.3.0/flickity.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.min.css">
+  <style>
+
+    img {
+      background-color: #ffffff; /* 设置图片背景为白色 */
+      padding: 0; /* 确保图片没有内边距 */
+      display: block; /* 防止图片被 inline 样式干扰 */
+    }
+
+    .gallery {
+      width: 90%;
+      margin: 20px auto;
+    }
+
+    .gallery-cell {
+      width: 100%; /* 每个页面占满窗口 */
+      display: flex;
+      flex-wrap: wrap; /* 启用换行布局 */
+      justify-content: space-around;
+    }
+
+    .gallery-title {
+      width: 90%; /* 每个页面占满窗口 */
+      display: flex;
+      flex-wrap: wrap; /* 启用换行布局 */
+      justify-content: space-around;
+      margin: 10pt;
+    }
+
+    .grid-item {
+      width: 45%; /* 每个格子宽度为页面宽度的30% */
+      margin: 5px;
+      object-fit: cover;
+      text-align: center;
+    }
+
+    .grid-item img {
+      width: 90%;
+      height: auto;
+    }
+
+    .styled-paragraph {  
+            font-weight: bold;       /* 加粗 */  
+            font-size: 18px;        /* 设置字体大小，可以根据需要调整 */  
+            text-align: center;      /* 居中对齐 */  
+            margin-top: 2px;         /* 调整上边距，您可以根据需要设置更小的值 */
+        } 
+    
+    .image {  
+            margin-bottom: 2px; /* 调整下边距，您可以根据需要设置更小的值 */  
+            margin-top: 10px !important
+        } 
+
+    .columns {  
+    display: flex;  
+    flex-wrap: wrap; /* 允许换行 */  
+    align-items: center; /* 垂直居中对齐 */  
+    justify-content: space-around; /* 水平均匀分布 */  
+    }
+  </style>
+</head>
+<body>
+
+
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">文物重建与异常检测</h1>
+          
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="./项目报告.pdf" 
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span>项目报告</span>
+                </a>
+              </span>
+          
+              
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="./操作文档.pdf"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span>操作文档</span>
+                  </a>
+              </span>
+              <!-- Dataset Link. -->
+              <!-- <span class="link-block">
+                <a href="https://github.com/google/nerfies/releases/tag/0.1"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="far fa-images"></i>
+                  </span>
+                  <span>Data</span>
+                  </a> -->
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-light">
+  <div class="hero-body">
+    
+    <h1 class="title is-2 publication-title center">文物重建</h1>
+    
+  </div>
+</section>
+
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container">
+      <div class="columns">
+        <div class="column">
+          <img src="./static/images/1.gif" alt="OmniPoseAD pose estimation">
+          <div class="publication-links">
+            <!-- PDF Link. -->
+            <span class="link-block">
+              <a href=".\static\pages\1-viewer.html" 
+                 class="external-link button is-normal is-dark">
+                <span>点击查看交互页面</span>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div class="column">
+          <img src="./static/images/2.gif" alt="OmniPoseAD pose estimation">
+          <div class="publication-links">
+            <!-- PDF Link. -->
+            <span class="link-block">
+              <a href=".\static\pages\2-viewer.html" 
+                 class="external-link button is-normal is-dark">
+                <span>点击查看交互页面</span>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div class="column">
+          <img src="./static/images/h1.gif" alt="OmniPoseAD pose estimation">
+          <div class="publication-links">
+            <!-- PDF Link. -->
+            <span class="link-block">
+              <a href=".\static\pages\h1-viewer.html" 
+                 class="external-link button is-normal is-dark">
+                <span>点击查看交互页面</span>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div class="column">
+          <img src="./static/images/h3.gif" alt="OmniPoseAD pose estimation">
+          <div class="publication-links">
+            <!-- PDF Link. -->
+            <span class="link-block">
+              <a href=".\static\pages\h3-viewer.html" 
+                 class="external-link button is-normal is-dark">
+                <span>点击查看交互页面</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container">
+      
+      <!-- Flickity画廊 -->
+      <div class="gallery js-flickity" data-flickity-options='{ "wrapAround": true, "pageDots": false }'>
+        <!-- 第一页 -->
+        
+        <div class="gallery-cell">
+          <div class="gallery-title">
+            <h1 class="title is-2 publication-title center">石刻/碑文</h1>
+          </div>
+          
+          
+          <div class="grid-item">
+            <img src="./static/images/rock1.png" alt="rock1" style="margin:auto">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href=".\static\pages\8-viewer.html" 
+                   class="external-link button is-normal is-dark">
+                  <span>点击查看交互页面</span>
+                </a>
+              </span>
+            </div>
+          </div>
+          <div class="grid-item">
+            <img src="./static/images/rock2.png" alt="rock2" style="margin:auto">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href=".\static\pages\9-viewer.html" 
+                   class="external-link button is-normal is-dark">
+                  <span>点击查看交互页面</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 第二页 -->
+        <div class="gallery-cell">
+          <div class="gallery-title">
+            <h1 class="title is-2 publication-title center">人物铜像</h1>
+          </div>
+          
+          
+          <div class="grid-item">
+            <img src="./static/images/pep1.png" alt="rock1" style="margin:auto">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href=".\static\pages\3-viewer.html" 
+                   class="external-link button is-normal is-dark">
+                  <span>点击查看交互页面</span>
+                </a>
+              </span>
+            </div>
+          </div>
+          <div class="grid-item">
+            <img src="./static/images/pep2.png" alt="rock2" style="margin:auto">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href=".\static\pages\4-viewer.html" 
+                   class="external-link button is-normal is-dark">
+                  <span>点击查看交互页面</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第三页 -->
+        <div class="gallery-cell">
+          <div class="gallery-title">
+            <h1 class="title is-2 publication-title center">雕塑</h1>
+          </div>
+          
+          
+          <div class="grid-item">
+            <img src="./static/images/5.gif" alt="rock2" style="margin:auto">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href=".\static\pages\7-viewer.html" 
+                   class="external-link button is-normal is-dark">
+                  <span>点击查看交互页面</span>
+                </a>
+              </span>
+            </div>
+          </div>
+          <div class="grid-item">
+            <img src="./static/images/xiang2.png" alt="rock2" style="margin:auto">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href=".\static\pages\6-viewer.html" 
+                   class="external-link button is-normal is-dark">
+                  <span>点击查看交互页面</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flickity/2.3.0/flickity.pkgd.min.js"></script>
+
+<!-- <section class="section">
+  <div class="container is-max-desktop">
+    
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            We introduce the Pose and Illumination agnostic Anomaly Detection (PIAD) problem, a generalization of pose-agnostic anomaly detection (PAD). 
+            Being illumination agnostic is critical, as it relaxes the assumption that training data for an object has to be acquired in the same light configuration of the query images that we want to test. 
+            Moreover, even if the object is placed within the same capture environment, being illumination agnostic implies that we can relax the assumption that the relative pose between environment light and query object has to match the one in the training data. 
+            
+          </p>
+          <p>
+            We introduce a new dataset to study this problem, containing both synthetic and real-world examples, propose a new baseline for PIAD, and demonstrate how our baseline provides state-of-the-art results in both PAD and PIAD, not only in the new proposed dataset, but also in existing datasets that were designed for the simpler PAD problem. 
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<section class="hero">
+  <div class="hero-body">
+    <h1 class="title is-2 publication-title center">异常检测</h1>
+    <img src="./static/images/ad1.png" alt="rock2" style="margin:auto">
+    <img src="./static/images/ad2.png" alt="rock2" style="margin:auto">
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!--/ Matting. -->
+
+    <!-- Animation. -->
+    <div class="columns is-centered">
+      
+      <div class="column is-full-width">
+        <h2 class="title is-3">实拍数据的异常检测</h2>
+        <div class="content has-text-justified">
+        </div>
+        <!-- <div class="gallery-cell"> -->
+        <div class="columns is-vcentered interpolation-panel">
+          
+          <img src="./static/images/adreal1.png" alt="adreal1">
+          
+        </div>
+        <br>
+
+        <div class="columns is-vcentered interpolation-panel">
+          <img src="./static/images/adreal2.png" alt="adreal2">
+        </div>
+        <br>
+        
+        <div class="columns is-vcentered interpolation-panel">
+          <img src="./static/images/adreal3.png" alt="adreal3">
+        </div>
+        <br>
+
+        <div class="columns is-vcentered interpolation-panel">
+          <img src="./static/images/adreal4.png" alt="adreal4">
+        </div>
+
+        
+        
+        <br><br>
+
+        <!-- <h2 class="title is-3">Dataset</h2>
+        <h3 class="title is-4">Introduction</h3>
+        <div class="content has-text-justified">
+          <p>
+            We introduce a new dataset to study the PIAD problem, containing both synthetic and real-world examples. 
+            It comprises a total of 11268 multi-view images of 30 distinct industry products, including 16 synthetic and 14 real-world products.
+            The synthetic dataset is generated using Blender, and the real-world dataset is captured using a smart phone (Redmi K40) mounted on a gimbal.
+            The dataset is designed to be challenging, with a variety of poses, illuminations, materials and anomaly types. 
+            The dataset will be released after acceptance.
+          </p>
+        </div>
+        <h3 class="title is-4">Dataset visualization</h3>
+        <div class="content has-text-justified">
+          <p>
+            We visualize part of our dataset to demonstrate the diversity of views, materials, and types of anomalies within the dataset.
+          </p>
+        </div>
+        <h4 class="title is-5">Synthetic</h3>
+        <p class="styled-paragraph">Motor</p>
+        <img class="image" src="./static/images/d1.png"/>
+        <br>
+        <p class="styled-paragraph">Spring</p>
+        <img class="image" src="./static/images/d2.png"/>
+        <br>
+        <p class="styled-paragraph">Keyring</p>
+        <img src="./static/images/d3.png"/>
+        <br>
+        <p class="styled-paragraph">Axletree</p>
+        <img src="./static/images/d4.png"/>
+        <br>
+        <p class="styled-paragraph">Can</p>
+        <img src="./static/images/d5.png"/>
+        <br>
+        <p class="styled-paragraph">Gear</p>
+        <img src="./static/images/d6.png"/>
+        <br>
+        <p class="styled-paragraph">Sprockets</p>
+        <img src="./static/images/d8.png"/>
+        <br>
+        <p class="styled-paragraph">Picker</p>
+        <img src="./static/images/d7.png"/>
+        <br>
+        <p class="styled-paragraph">Box</p>
+        <img src="./static/images/d9.png"/>
+        <br>
+        <p class="styled-paragraph">Parts</p>
+        <img src="./static/images/d10.png"/>
+        <br>
+
+        <h4 class="title is-5">Real</h3>
+        <p class="styled-paragraph">Valve</p>
+        <img src="./static/images/d11.png"/>
+        <br>
+        <p class="styled-paragraph">Tube</p>
+        <img src="./static/images/d12.png"/>
+        <br>
+        <p class="styled-paragraph">Cup</p>
+        <img src="./static/images/d13.png"/>
+        <br>
+        <p class="styled-paragraph">USB</p>
+        <img src="./static/images/d14.png"/>
+        <br>
+        <p class="styled-paragraph">Cube</p>
+        <img src="./static/images/d15.png"/>
+        <br>
+        <p class="styled-paragraph">PaperCup</p>
+        <img src="./static/images/d16.png"/>
+        <br>
+        <p class="styled-paragraph">Lighter</p>
+        <img src="./static/images/d17.png"/>
+        <br>
+        <p class="styled-paragraph">Filter</p>
+        <img src="./static/images/d18.png"/>
+        <br>
+        <p class="styled-paragraph">Wheel</p>
+        <img src="./static/images/d19.png"/>
+        <br>
+        <p class="styled-paragraph">Bearing</p>
+        <img src="./static/images/d20.png"/>
+        <br> -->
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+</body>
+</html>
